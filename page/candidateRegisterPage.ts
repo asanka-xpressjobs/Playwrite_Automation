@@ -28,17 +28,13 @@ export class CandidateRegister {
     this.emailInput = page.locator('[name="Email"]');
     this.passwordInput = page.locator('[name="Password"]');
     this.confirmPasswordInput = page.locator('[name="ConfirmPassword"]');
-    
     this.maleGenderRadio = page.locator('#Gender_0');
     this.femaleGenderRadio = page.locator('#Gender_1');
-
     this.homeTownInput = page.locator('[name="HomeTown"]');
     this.cvFileInput = page.locator('input[type="file"]');
-    
     // Checkboxes (0: Terms/Privacy, 1: Job notifications)
     this.termsCheckbox = page.locator('label.customCheckBoxContainer:has(#PrivacyPolicy) span.checkbox');
     this.jobAlertsCheckbox = page.locator('label.customCheckBoxContainer:has(#ReceiveJobsByEmail) span.checkbox');
-    
     this.registerButton = page.getByRole('button', { name: 'Register', exact: true });
     // Alert/Toast notification message locator
     this.alertMessage = page.locator('.alert, .toast-message, .error-message, [role="alert"]');

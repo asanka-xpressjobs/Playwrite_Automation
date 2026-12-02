@@ -19,14 +19,19 @@ export class CvLessJobApplyPage {
     this.page = page;
 
     // View Page Locators
-    this.applyForJobButton = page.getByRole('button', { name: 'APPLY FOR JOB', exact: true }).first();
-   // Apply Form Locators
+    this.applyForJobButton = page
+      .getByRole('button', { name: 'APPLY FOR JOB', exact: true })
+      .first();
+    // Apply Form Locators
     this.nameInput = page.locator('[name="Name"]');
     this.emailInput = page.locator('[name="Email"]');
     this.MobileInput = page.locator('[name="Mobile Number"]');
     this.secondaryMobileInput = page.locator('[name="Secondary Mobile Number"]');
     this.addressInput = page.locator('[name="Address"]');
-    this.submitButton = page.getByRole('button', { name: 'Submit', exact: false });
+    this.submitButton = page.getByRole('button', {
+      name: 'Submit',
+      exact: false,
+    });
     this.alertMessage = page.locator('.alert, .toast-message, .error-message, [role="alert"]');
   }
 
@@ -40,13 +45,11 @@ export class CvLessJobApplyPage {
     await this.applyForJobButton.click();
   }
 
-
-
   // Fill CV-less application form fields
   async fillApplicantDetails(
     name: string,
     email: string,
-    MobileInput:string,
+    MobileInput: string,
     secondaryMobile: string,
     address: string
   ) {
